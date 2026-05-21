@@ -18,9 +18,9 @@ void main() {
         System.out.println("Aviso: Não inseriu dados nenhum.");
     } else {
         float media = (float) totaldefeitos / totallotes;
-        System.out.println("Lotes analisados: " + totallotes);
+        System.out.println("Lotes analisados: " + totallotes + " Lotes analisados no total");
         System.out.println("Média de defeitos: " + media);
-        System.out.print("Resultado: ");
+        System.out.print("Situação: ");
 
         if (media <= 2) {
             System.out.println(" Máquina Regulada (Excelente)");
