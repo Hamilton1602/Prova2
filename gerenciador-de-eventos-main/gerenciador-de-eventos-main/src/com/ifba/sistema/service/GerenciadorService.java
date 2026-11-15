@@ -50,27 +50,35 @@ public class GerenciadorService {
     }
 
     private boolean verificarConflitosEntreAtividades(Evento evento, Atividade atividade) {
-        for (Atividade atv : evento.getAtividades()) {
-            if (atv != null) {
-                if (atv.getLocal().equals(atividade.getLocal()) && atv.getHorario().equals(atividade.getHorario())) {
-                    return true;
-                }
-            }
-        }
+    return conflitoLocalHorario(evento.getAtividades(), atividade, 0);
+}
+
+    private boolean conflitoLocalHorario(Atividade[] atividades, Atividade nova, int i) {
+    if (i >= atividades.length || atividades[i] == null) {
         return false;
     }
+    Atividade atv = atividades[i];
+    if (atv.getLocal().equals(nova.getLocal()) && atv.getHorario().equals(nova.getHorario())) {
+        return true;
+    }
+    return conflitoLocalHorario(atividades, nova, i + 1);
+}
 
     private boolean verificarConflitoPalestrante(Evento evento, Atividade novaAtividade) {
-        for (Atividade atv : evento.getAtividades()) {
-            if (atv != null) {
-                if (atv.getMinistrante().getCpf().equals(novaAtividade.getMinistrante().getCpf()) &&
-                        atv.getHorario().equals(novaAtividade.getHorario())) {
-                    return true;
-                }
-            }
-        }
+    return conflitoMinistrante(evento.getAtividades(), novaAtividade, 0);
+}
+
+    private boolean conflitoMinistrante(Atividade[] atividades, Atividade nova, int i) {
+    if (i >= atividades.length || atividades[i] == null) {
         return false;
     }
+    Atividade atv = atividades[i];
+    if (atv.getMinistrante().getCpf().equals(nova.getMinistrante().getCpf())
+            && atv.getHorario().equals(nova.getHorario())) {
+        return true;
+    }
+    return conflitoMinistrante(atividades, nova, i + 1);
+}
 
     private boolean verificarParticipanteInscrito(Participante participante, Evento evento) {
         Participante encontrado = evento.buscarParticipanteRecursivo(participante.getCpf(), 0);

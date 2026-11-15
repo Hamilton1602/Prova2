@@ -291,29 +291,31 @@ public class Main {
     private static void listarAtividades() {
         if (eventoSelecionado == null) {
             System.out.println("Selecione ou cadastre um evento primeiro!");
-            return;
-        }
+         return;
+    }
 
-        System.out.println("\n=== ATIVIDADES DO EVENTO (" + eventoSelecionado.getNome() + ") ===");
-        Atividade[] atividades = eventoSelecionado.getAtividades();
-        boolean possuiAtividades = false;
+     System.out.println("\n=== ATIVIDADES DO EVENTO (" + eventoSelecionado.getNome() + ") ===");
+    Atividade[] atividades = eventoSelecionado.getAtividades();
 
-        if (atividades != null) {
-            for (Atividade atividade : atividades) {
-                if (atividade != null) {
-                    possuiAtividades = true;
-                    System.out.println("--------------------------------");
-                    System.out.println("Nome: " + atividade.getNome());
-                    System.out.println("Local: " + atividade.getLocal());
-                    System.out.println("Horário: " + atividade.getHorario());
-                    System.out.println("Duração: " + atividade.getDuracaoMinutos());
-                    System.out.println("Palestrante: " + atividade.getMinistrante().getNome());
-                }
-            }
-        }
+    if (atividades[0] == null) {
+        System.out.println("Nenhuma atividade cadastrada.");
+    } else {
+        imprimirAtividades(atividades, 0);
+    }
+}
 
-        if (!possuiAtividades) {
-            System.out.println("Nenhuma atividade cadastrada.");
-        }
+    private static void imprimirAtividades(Atividade[] atividades, int i) {
+        if (i >= atividades.length || atividades[i] == null) {
+        return; 
+    }
+    Atividade a = atividades[i];
+    System.out.println("--------------------------------");
+    System.out.println("Nome: " + a.getNome());
+    System.out.println("Local: " + a.getLocal());
+    System.out.println("Horário: " + a.getHorario());
+    System.out.println("Duração: " + a.getDuracaoMinutos());
+    System.out.println("Palestrante: " + a.getMinistrante().getNome());
+
+    imprimirAtividades(atividades, i + 1);
     }
 }
